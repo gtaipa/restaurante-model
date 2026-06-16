@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasca Premium - Gestão Inteligente de Restaurante</title>
+    <meta name="description" content="Sistema inteligente de gestão de restaurante com reservas online 24/7, gestão de mesas em tempo real e chatbot WhatsApp automático." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#1f2937',
+              secondary: '#f59e0b',
+              success: '#10b981',
+              alert: '#ef4444',
+              surface: '#f3f4f6',
+            },
+            fontFamily: {
+              sans: ['Poppins', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="antialiased">
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LANDING PAGE
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="landing-page">
+
+    <!-- ── NAVBAR ── -->
+    <nav class="fixed w-full z-50 glass-panel shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-xl" style="background:var(--color-secondary)">
+                        <span data-theme-logo>T</span>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight" style="color:var(--color-primary)" data-theme-name>Tasca Premium</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#funcionalidades" class="text-gray-600 hover:text-amber-500 font-medium transition">Funcionalidades</a>
+                    <a href="#demo-section" class="text-gray-600 hover:text-amber-500 font-medium transition">Ver Demo</a>
+                    <a href="#contacto" class="text-gray-600 hover:text-amber-500 font-medium transition">Contacto</a>
+                    <button data-action="show-login" class="text-white px-6 py-2.5 rounded-full font-medium transition transform hover:scale-105" style="background:var(--color-primary)">
+                        Entrar na Demo
+                    </button>
+                </div>
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2">
+            <a href="#funcionalidades" class="block py-2 text-gray-600 font-medium">Funcionalidades</a>
+            <a href="#demo-section" class="block py-2 text-gray-600 font-medium">Ver Demo</a>
+            <button data-action="show-login" class="w-full text-white px-6 py-2.5 rounded-full font-medium mt-2" style="background:var(--color-primary)">Entrar na Demo</button>
+        </div>
+    </nav>
+
+    <!-- ── HERO SECTION ── -->
+    <section class="relative min-h-screen flex items-center pt-20 hero-gradient overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                <!-- Hero Text -->
+                <div class="hero-text gsap-reveal">
+                    <span class="font-bold tracking-wider uppercase text-sm mb-4 block" style="color:var(--color-secondary)">O futuro da restauração</span>
+                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6" style="color:var(--color-primary)">
+                        Multiplique as<br/>suas <span class="gradient-text">reservas.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
+                        Gestão de mesas em tempo real, reservas online 24/7 e atendimento automático por WhatsApp. Tudo num só ecrã.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button data-action="show-login" class="text-white px-8 py-4 rounded-full font-bold text-lg transition shadow-lg flex items-center gap-2 hover:scale-105 transform" style="background:var(--color-secondary);box-shadow:0 10px 30px rgba(245,158,11,0.3)">
+                            Explorar a Demo
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                        </button>
+                        <a href="#demo-section" class="border-2 px-8 py-4 rounded-full font-bold text-lg transition hover:bg-gray-50 flex items-center gap-2" style="border-color:var(--color-primary);color:var(--color-primary)">
+                            Ver Funcionalidades
+                        </a>
+                    </div>
+
+                    <!-- Landing Stats -->
+                    <div class="mt-12 flex gap-10">
+                        <div>
+                            <p class="text-3xl font-bold landing-stat" data-value="60" data-suffix="%" style="color:var(--color-primary)">0%</p>
+                            <p class="text-sm text-gray-500">Mais Ocupação</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold" style="color:var(--color-primary)">24<span style="color:var(--color-secondary)">/7</span></p>
+                            <p class="text-sm text-gray-500">Reservas Automáticas</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-bold landing-stat" data-value="200" data-prefix="+" style="color:var(--color-primary)">0</p>
+                            <p class="text-sm text-gray-500">Reservas / Mês</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Image / WhatsApp Preview -->
+                <div class="hero-image gsap-reveal relative" style="perspective:1000px">
+                    <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 p-6 transform hover:scale-[1.02] transition-transform duration-700">
+                        <!-- WhatsApp Preview -->
+                        <div class="bg-gray-50 rounded-xl overflow-hidden">
+                            <!-- Chat Header -->
+                            <div class="flex items-center gap-3 px-4 py-3" style="background:#075e54">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center text-white">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.125-.337-.153-.889-.356-1.745-.889-1.284-.8-2.128-1.782-2.193-1.868-.065-.087-.524-.698-.524-1.332 0-.634.331-.951.446-1.077.114-.127.25-.159.333-.159.083 0 .167.001.24.004.075.003.176-.029.273.206.103.249.351.855.383.921.032.066.053.143.013.228-.041.085-.062.135-.125.215-.062.08-.13.171-.186.241-.062.072-.128.151-.053.28.075.129.335.552.715.889.489.434.912.569 1.039.632.127.063.201.054.276-.032.075-.086.324-.372.41-.5.087-.128.172-.107.288-.065.116.042.738.348.864.411.127.063.19.095.217.148.028.053.028.307-.116.712z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white text-sm">Bot de Reservas</p>
+                                    <p class="text-xs text-green-200">● Online</p>
+                                </div>
+                            </div>
+                            <!-- Chat Messages -->
+                            <div class="p-4 space-y-3" style="background:#e5ddd5">
+                                <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-gray-700 max-w-[85%]">
+                                    <p>Olá! Quero uma mesa para 4 pessoas amanhã às 20h, é possível? 🍽️</p>
+                                    <span class="text-[10px] text-gray-400 float-right mt-1">19:42</span>
+                                </div>
+                                <div class="p-3 rounded-lg rounded-tr-none shadow-sm text-sm text-gray-800 max-w-[85%] ml-auto" style="background:#dcf8c6">
+                                    <p>Claro! ✅ Mesa confirmada para 4 pessoas, amanhã (Sábado) às 20h00.</p>
+                                    <p class="mt-1">A sua reserva: <strong>#4829</strong></p>
+                                    <p class="mt-1">Até amanhã! 🍷</p>
+                                    <span class="text-[10px] text-gray-400 float-right mt-1">19:42 ✓✓</span>
+                                </div>
+                                <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-gray-700 max-w-[85%]">
+                                    <p>Perfeito, obrigado! Podem guardar um lugar à janela? 😊</p>
+                                    <span class="text-[10px] text-gray-400 float-right mt-1">19:43</span>
+                                </div>
+                                <div class="p-3 rounded-lg rounded-tr-none shadow-sm text-sm text-gray-800 max-w-[85%] ml-auto" style="background:#dcf8c6">
+                                    <p>Anotado! 📝 Mesa à janela reservada. Bom apetite!</p>
+                                    <span class="text-[10px] text-gray-400 float-right mt-1">19:43 ✓✓</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Badge -->
+                        <div class="mt-4 flex items-center gap-2 justify-center">
+                            <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+                            <span class="text-xs text-gray-500 font-medium">ChatBot ativo — responde em menos de 3 segundos</span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-4 -left-4 bg-white rounded-xl shadow-lg px-4 py-3 border border-gray-100 hero-float hidden lg:flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center" style="background:rgba(16,185,129,0.1)">
+                            <svg class="w-5 h-5" fill="none" stroke="#10b981" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-gray-800">+3 Reservas</p>
+                            <p class="text-xs text-gray-500">nos últimos 30 min</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FUNCIONALIDADES ── -->
+    <section id="funcionalidades" class="features-section py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-sm font-bold uppercase tracking-wider" style="color:var(--color-secondary)">Tudo incluído</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mt-3 mb-4" style="color:var(--color-primary)">Funcionalidades Premium</h2>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto">Tudo o que precisa para transformar a gestão do seu restaurante.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="feature-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover-lift">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background:rgba(245,158,11,0.1)">
+                        <svg class="w-7 h-7" fill="none" stroke="#f59e0b" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color:var(--color-primary)">Reservas Online 24/7</h3>
+                    <p class="text-gray-500 leading-relaxed">Receba reservas a qualquer hora do dia. O cliente reserva, o sistema confirma automaticamente.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Confirmação instantânea</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Lembrete automático</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Gestão de cancelamentos</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="feature-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover-lift">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background:rgba(16,185,129,0.1)">
+                        <svg class="w-7 h-7" fill="none" stroke="#10b981" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color:var(--color-primary)">Mesas em Tempo Real</h3>
+                    <p class="text-gray-500 leading-relaxed">Veja quais mesas estão livres, ocupadas ou reservadas. Tudo atualizado ao segundo.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Planta visual interativa</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Status em tempo real</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Histórico por mesa</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="feature-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm hover-lift">
+                    <div class="w-14 h-14 rounded-xl flex items-center justify-center mb-6" style="background:rgba(37,211,102,0.1)">
+                        <svg class="w-7 h-7" fill="#25d366" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.125-.337-.153-.889-.356-1.745-.889-1.284-.8-2.128-1.782-2.193-1.868-.065-.087-.524-.698-.524-1.332 0-.634.331-.951.446-1.077.114-.127.25-.159.333-.159.083 0 .167.001.24.004.075.003.176-.029.273.206.103.249.351.855.383.921.032.066.053.143.013.228-.041.085-.062.135-.125.215-.062.08-.13.171-.186.241-.062.072-.128.151-.053.28.075.129.335.552.715.889.489.434.912.569 1.039.632.127.063.201.054.276-.032.075-.086.324-.372.41-.5.087-.128.172-.107.288-.065.116.042.738.348.864.411.127.063.19.095.217.148.028.053.028.307-.116.712z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3" style="color:var(--color-primary)">ChatBot WhatsApp</h3>
+                    <p class="text-gray-500 leading-relaxed">Resposta automática inteligente. O cliente manda mensagem, o bot trata de tudo.</p>
+                    <ul class="mt-4 space-y-2 text-sm text-gray-600">
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Resposta em 3 segundos</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Reservas por conversa</li>
+                        <li class="flex items-center gap-2"><svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Personalidade adaptável</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── DEMO PREVIEW ── -->
+    <section id="demo-section" class="py-24 relative" style="background:var(--color-surface)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-sm font-bold uppercase tracking-wider" style="color:var(--color-secondary)">Demonstração</span>
+                <h2 class="text-4xl md:text-5xl font-extrabold mt-3 mb-4" style="color:var(--color-primary)">Veja em Ação</h2>
+                <p class="text-xl text-gray-500 max-w-2xl mx-auto">Experimente o painel de controlo completo com dados reais de um restaurante.</p>
+            </div>
+
+            <!-- Theme Selector -->
+            <div class="flex justify-center mb-12">
+                <div class="theme-selector inline-flex bg-white rounded-full p-1.5 shadow-sm border border-gray-200">
+                    <button data-theme="tasca" class="theme-btn active px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+                        🍷 Tasca Premium
+                    </button>
+                    <button data-theme="chateau" class="theme-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+                        🏰 Le Château
+                    </button>
+                    <button data-theme="pizzaria" class="theme-btn px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+                        🍕 Pizzaria Rápida
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dashboard Preview -->
+            <div class="demo-preview bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+                <!-- Preview Header -->
+                <div class="px-8 py-5 flex flex-wrap justify-between items-center gap-4" style="background:var(--color-primary)">
+                    <div class="flex items-center gap-3">
+                        <div class="flex gap-1.5">
+                            <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-400"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                        </div>
+                        <h3 class="text-white font-bold text-lg">Painel de Controlo • <span data-theme-name>Tasca Premium</span></h3>
+                    </div>
+                    <div class="flex gap-3 flex-wrap">
+                        <span class="bg-white/10 text-white px-4 py-1.5 rounded-full text-sm font-medium">📅 12 Reservas</span>
+                        <span class="text-white px-4 py-1.5 rounded-full text-sm font-medium" style="background:var(--color-secondary)">👥 28 Pessoas</span>
+                    </div>
+                </div>
+
+                <!-- Preview Content -->
+                <div class="p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Tables Grid -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <h4 class="font-bold text-gray-800 border-b pb-2 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                            Planta da Sala (Jantar: 19h - 23h)
+                        </h4>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                            <!-- Mesa 1 - Occupied -->
+                            <div class="mesa-card occupied">
+                                <div class="flex items-center gap-1.5 mb-1"><span class="pulse-dot"></span><span class="font-bold text-alert text-lg">Mesa 1</span></div>
+                                <span class="text-xs bg-red-500 text-white px-2.5 py-1 rounded-full font-semibold">Ocupada</span>
+                                <span class="text-xs text-gray-500 mt-2">Maria Santos (2 pax)</span>
+                            </div>
+                            <!-- Mesa 2 - Free -->
+                            <div class="mesa-card free">
+                                <div class="flex items-center gap-1.5 mb-1"><span class="pulse-dot available"></span><span class="font-bold text-success text-lg">Mesa 2</span></div>
+                                <span class="text-xs bg-emerald-500 text-white px-2.5 py-1 rounded-full font-semibold">Livre</span>
+                                <span class="text-xs text-gray-500 mt-2">Cap: 4 pax</span>
+                            </div>
+                            <!-- Mesa 3 - Reserved -->
+                            <div class="mesa-card reserved">
+                                <div class="flex items-center gap-1.5 mb-1"><span class="font-bold text-amber-600 text-lg">Mesa 3</span></div>
+                                <span class="text-xs bg-amber-500 text-white px-2.5 py-1 rounded-full font-semibold">20:30</span>
+                                <span class="text-xs text-gray-500 mt-2">João Silva (4 pax)</span>
+                            </div>
+                            <!-- Mesa 4 - Free -->
+                            <div class="mesa-card free">
+                                <div class="flex items-center gap-1.5 mb-1"><span class="pulse-dot available"></span><span class="font-bold text-success text-lg">Mesa 4</span></div>
+                                <span class="text-xs bg-emerald-500 text-white px-2.5 py-1 rounded-full font-semibold">Livre</span>
+                                <span class="text-xs text-gray-500 mt-2">Cap: 2 pax</span>
+                            </div>
+                            <!-- Mesa 5 - Reserved VIP -->
+                            <div class="mesa-card reserved">
+                                <div class="flex items-center gap-1.5 mb-1"><span class="font-bold text-amber-600 text-lg">Mesa 5</span></div>
+                                <span class="text-xs bg-amber-500 text-white px-2.5 py-1 rounded-full font-semibold">19:30</span>
+                                <span class="text-xs text-gray-500 mt-2">Ana R. (4 pax)</span>
+                                <span class="text-[10px] text-amber-600 font-bold mt-1">★ VIP</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar Info -->
+                    <div class="rounded-2xl p-6 border border-gray-200" style="background:var(--color-surface)">
+                        <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Próximas Chegadas
+                        </h4>
+
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-gray-800">Ana Rodrigues <span class="text-xs ml-1" style="color:var(--color-secondary)">★ VIP</span></p>
+                                    <p class="text-xs text-gray-500">Mesa 5 • 4 pessoas</p>
+                                </div>
+                                <span class="font-bold text-sm" style="color:var(--color-primary)">19:30</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-gray-800">Carlos Mendes</p>
+                                    <p class="text-xs text-gray-500">Mesa 8 • 2 pessoas</p>
+                                </div>
+                                <span class="font-bold text-sm" style="color:var(--color-primary)">20:00</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
+                                <div>
+                                    <p class="font-bold text-sm text-gray-800">João Silva</p>
+                                    <p class="text-xs text-gray-500">Mesa 3 • 4 pessoas</p>
+                                </div>
+                                <span class="font-bold text-sm" style="color:var(--color-primary)">20:30</span>
+                            </div>
+                        </div>
+
+                        <!-- Mini Chart -->
+                        <div class="mt-6 pt-5 border-t border-gray-200">
+                            <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Ocupação da Semana</h4>
+                            <div class="flex items-end justify-between h-20 gap-1.5">
+                                <div class="w-full rounded-t-sm transition-colors" style="height:40%;background:var(--color-secondary);opacity:0.7"></div>
+                                <div class="w-full rounded-t-sm transition-colors" style="height:55%;background:var(--color-secondary);opacity:0.7"></div>
+                                <div class="w-full rounded-t-sm transition-colors" style="height:35%;background:var(--color-secondary);opacity:0.7"></div>
+                                <div class="w-full rounded-t-sm transition-colors" style="height:75%;background:var(--color-secondary);opacity:0.8"></div>
+                                <div class="w-full rounded-t-sm transition-colors" style="height:95%;background:var(--color-secondary)"></div>
+                                <div class="w-full rounded-t-sm relative group" style="height:100%;background:var(--color-primary)">
+                                    <div class="absolute -top-7 left-1/2 transform -translate-x-1/2 text-white text-[10px] px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition" style="background:var(--color-primary)">Hoje</div>
+                                </div>
+                                <div class="w-full rounded-t-sm transition-colors" style="height:60%;background:var(--color-secondary);opacity:0.7"></div>
+                            </div>
+                            <div class="flex justify-between text-[10px] text-gray-400 mt-2 font-medium">
+                                <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="px-8 py-6 border-t border-gray-100 flex flex-wrap justify-between items-center gap-4 bg-gray-50">
+                    <div>
+                        <p class="text-sm text-gray-500">Quer experimentar o painel completo?</p>
+                        <p class="text-xs text-gray-400">Login: demo@tasca.pt / demo123</p>
+                    </div>
+                    <button data-action="show-login" class="text-white px-8 py-3 rounded-full font-bold transition hover:scale-105 transform flex items-center gap-2" style="background:var(--color-secondary);box-shadow:0 8px 24px rgba(245,158,11,0.3)">
+                        Entrar no Dashboard
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SOCIAL PROOF ── -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold" style="color:var(--color-primary)">O que dizem os nossos clientes</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"Desde que implementámos o sistema, as nossas reservas por WhatsApp triplicaram. Os clientes adoram a facilidade."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--color-secondary)">M</div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Manuel Ferreira</p>
+                            <p class="text-xs text-gray-500">Dono — Tasca do Manuel, Porto</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"A gestão de mesas em tempo real é incrível. Já não perdemos reservas por falta de organização."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background:var(--color-primary)">C</div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Carla Sousa</p>
+                            <p class="text-xs text-gray-500">Gerente — Bistrô Ribeira, Porto</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8 border border-gray-100">
+                    <div class="flex gap-1 mb-4">
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-gray-600 mb-6 italic">"O melhor investimento que fizemos. Em 2 meses recuperámos o investimento só com as reservas extra."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white" style="background:#10b981">R</div>
+                        <div>
+                            <p class="font-bold text-sm text-gray-800">Ricardo Lopes</p>
+                            <p class="text-xs text-gray-500">Chef — Pizzaria da Baixa, Porto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer id="contacto" class="py-16" style="background:var(--color-primary)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white font-bold" style="background:var(--color-secondary)"><span data-theme-logo>T</span></div>
+                        <span class="font-bold text-xl text-white" data-theme-name>Tasca Premium</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Sistema inteligente de gestão de restaurante. Reservas, mesas e WhatsApp num só lugar.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Contacto</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li>📍 <span data-theme-location>Porto, Portugal</span></li>
+                        <li>📞 <span data-theme-telefone>+351 222 001 234</span></li>
+                        <li>📧 info@tascapremium.pt</li>
+                        <li>🕐 <span data-theme-horario>12h-15h / 19h-23h</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Demo</h4>
+                    <p class="text-gray-400 text-sm mb-4">Experimente gratuitamente:</p>
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10">
+                        <p class="text-gray-300 text-sm">📧 <strong>demo@tasca.pt</strong></p>
+                        <p class="text-gray-300 text-sm">🔑 <strong>demo123</strong></p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-8 border-t border-white/10 text-center">
+                <p class="text-gray-500 text-sm">© 2024 <span data-theme-name>Tasca Premium</span>. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     LOGIN MODAL
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="login-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div id="login-modal" class="modal-content">
+        <button data-action="close-modal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition" aria-label="Fechar">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4" style="background:var(--color-secondary)">
+                <span data-theme-logo>T</span>
+            </div>
+            <h2 class="text-2xl font-bold" style="color:var(--color-primary)">Entrar na Demo</h2>
+            <p class="text-gray-500 text-sm mt-2" data-theme-name>Tasca Premium</p>
+        </div>
+
+        <form id="login-form" class="space-y-5">
+            <div>
+                <label for="login-email" class="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+                <input type="email" id="login-email" value="demo@tasca.pt" placeholder="demo@tasca.pt" class="login-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition text-sm" />
+            </div>
+            <div>
+                <label for="login-password" class="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+                <input type="password" id="login-password" value="demo123" placeholder="••••••" class="login-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition text-sm" />
+            </div>
+
+            <div id="login-error" class="hidden text-sm text-red-500 bg-red-50 rounded-lg p-3 text-center font-medium"></div>
+
+            <button type="submit" class="w-full text-white py-3.5 rounded-xl font-bold text-lg transition hover:opacity-90 flex items-center justify-center gap-2" style="background:var(--color-secondary)">
+                Entrar
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+
+            <p class="text-center text-xs text-gray-400 mt-4">
+                Use <strong>demo@tasca.pt</strong> / <strong>demo123</strong>
+            </p>
+        </form>
+    </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     DASHBOARD PAGE
+     ═══════════════════════════════════════════════════════════════════ -->
+<div id="dashboard-page" class="hidden">
+    <div class="dashboard-container">
+
+        <!-- ── SIDEBAR ── -->
+        <aside class="sidebar">
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-xl" style="background:var(--color-secondary)">
+                        <span data-theme-logo>T</span>
+                    </div>
+                    <div>
+                        <p class="font-bold text-white text-sm" data-theme-name>Tasca Premium</p>
+                        <p class="text-xs text-gray-400" data-theme-subtitle>Cozinha Portuguesa de Autor</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="p-4 space-y-1">
+                <a href="#" class="sidebar-link active" data-section="overview">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="tables">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                    <span>Mesas</span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="reservations">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>Reservas</span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="whatsapp">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.125-.337-.153-.889-.356-1.745-.889-1.284-.8-2.128-1.782-2.193-1.868-.065-.087-.524-.698-.524-1.332 0-.634.331-.951.446-1.077.114-.127.25-.159.333-.159.083 0 .167.001.24.004.075.003.176-.029.273.206.103.249.351.855.383.921.032.066.053.143.013.228-.041.085-.062.135-.125.215-.062.08-.13.171-.186.241-.062.072-.128.151-.053.28.075.129.335.552.715.889.489.434.912.569 1.039.632.127.063.201.054.276-.032.075-.086.324-.372.41-.5.087-.128.172-.107.288-.065.116.042.738.348.864.411.127.063.19.095.217.148.028.053.028.307-.116.712z"/></svg>
+                    <span>WhatsApp</span>
+                    <span class="notification-badge">3</span>
+                </a>
+                <a href="#" class="sidebar-link" data-section="clients">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span>Clientes</span>
+                </a>
+            </nav>
+
+            <!-- Theme Selector in Sidebar -->
+            <div class="p-4 mt-auto border-t border-white/10">
+                <p class="text-xs text-gray-500 uppercase tracking-wider font-bold mb-3">Variante</p>
+                <div class="space-y-1">
+                    <button data-theme="tasca" class="theme-btn active w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/10 transition flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-amber-500"></span> Tasca Premium
+                    </button>
+                    <button data-theme="chateau" class="theme-btn w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/10 transition flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-yellow-700"></span> Le Château
+                    </button>
+                    <button data-theme="pizzaria" class="theme-btn w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-white/10 transition flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-orange-500"></span> Pizzaria Rápida
+                    </button>
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <div class="p-4 border-t border-white/10">
+                <a href="#" data-action="logout" class="flex items-center gap-3 px-3 py-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    <span>Sair da Demo</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ── MAIN CONTENT ── -->
+        <main class="main-content">
+
+            <!-- Top Bar -->
+            <header class="bg-white border-b border-gray-200 px-8 py-4 flex justify-between items-center sticky top-0 z-30">
+                <!-- Mobile menu toggle -->
+                <button id="sidebar-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 mr-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div>
+                    <h1 class="text-xl font-bold" style="color:var(--color-primary)">Painel de Controlo</h1>
+                    <p class="text-sm text-gray-500">Sábado, 13 de Janeiro • Período: Jantar</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span id="dashboard-clock" class="text-lg font-bold" style="color:var(--color-primary)">20:30</span>
+                    <div class="w-px h-8 bg-gray-200"></div>
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style="background:var(--color-secondary)">D</div>
+                        <span class="text-sm font-medium text-gray-700 hidden sm:block">Demo</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ═══ SECTION: OVERVIEW ═══ -->
+            <div id="section-overview" class="dashboard-section p-8">
+                <!-- Stats Row -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="stat-card stat-card-reservas">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="stat-label">Reservas Hoje</p>
+                                <p class="stat-value" id="stat-reservas">0</p>
+                            </div>
+                            <div class="stat-icon" style="background:rgba(245,158,11,0.1)">
+                                <svg class="w-6 h-6" fill="none" stroke="#f59e0b" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-pessoas">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="stat-label">Pessoas Esperadas</p>
+                                <p class="stat-value" id="stat-pessoas">0</p>
+                            </div>
+                            <div class="stat-icon" style="background:rgba(59,130,246,0.1)">
+                                <svg class="w-6 h-6" fill="none" stroke="#3b82f6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-ocupacao">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="stat-label">Ocupação</p>
+                                <p class="stat-value" id="stat-ocupacao">0%</p>
+                            </div>
+                            <div class="stat-icon" style="background:rgba(16,185,129,0.1)">
+                                <svg class="w-6 h-6" fill="none" stroke="#10b981" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card stat-card-receita">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="stat-label">Receita Estimada</p>
+                                <p class="stat-value" id="stat-receita">€0</p>
+                            </div>
+                            <div class="stat-icon" style="background:rgba(139,92,246,0.1)">
+                                <svg class="w-6 h-6" fill="none" stroke="#8b5cf6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                    <!-- Tables + Chart -->
+                    <div class="xl:col-span-2 space-y-8">
+                        <!-- Table Map -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                            <h3 class="font-bold text-lg mb-4 flex items-center gap-2" style="color:var(--color-primary)">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                                Planta de Mesas
+                                <span class="ml-auto flex gap-3 text-xs font-medium text-gray-400">
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--color-success)"></span> Livre</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--color-secondary)"></span> Reservada</span>
+                                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background:var(--color-alert)"></span> Ocupada</span>
+                                </span>
+                            </h3>
+                            <div id="tables-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                                <!-- Rendered dynamically by dashboard.js -->
+                            </div>
+                        </div>
+
+                        <!-- Chart -->
+                        <div class="chart-card">
+                            <h3 class="font-bold text-lg mb-4 flex items-center gap-2" style="color:var(--color-primary)">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                Ocupação Semanal
+                            </h3>
+                            <div class="chart-container" style="height:250px">
+                                <canvas id="occupancy-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-8">
+                        <!-- Arrivals -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                            <h3 class="font-bold text-lg mb-4 flex items-center gap-2" style="color:var(--color-primary)">
+                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                Próximas Chegadas
+                            </h3>
+                            <div id="arrivals-list" class="space-y-0">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp Preview -->
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                            <div class="chat-header px-4 py-3 flex items-center gap-3">
+                                <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-white font-bold text-sm">WhatsApp Bot</p>
+                                    <p class="text-green-200 text-xs">● Online</p>
+                                </div>
+                                <span class="notification-badge" style="position:static">3</span>
+                            </div>
+                            <!-- Chat Tabs -->
+                            <div id="whatsapp-tabs" class="flex overflow-x-auto border-b border-gray-200 bg-gray-50">
+                                <!-- Rendered dynamically -->
+                            </div>
+                            <!-- Chat Messages -->
+                            <div id="whatsapp-messages" class="chat-container">
+                                <!-- Rendered dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ SECTION: TABLES ═══ -->
+            <div id="section-tables" class="dashboard-section hidden p-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <h2 class="text-2xl font-bold mb-6" style="color:var(--color-primary)">Gestão de Mesas</h2>
+                    <p class="text-gray-500 mb-6">Clique numa mesa para ver detalhes ou alterar o estado.</p>
+                    <div id="tables-grid-full" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                        <!-- Same as overview, rendered by dashboard.js -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ SECTION: RESERVATIONS ═══ -->
+            <div id="section-reservations" class="dashboard-section hidden p-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <h2 class="text-2xl font-bold mb-6" style="color:var(--color-primary)">Reservas de Hoje</h2>
+                    <div id="reservations-full-list" class="space-y-0">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ SECTION: WHATSAPP ═══ -->
+            <div id="section-whatsapp" class="dashboard-section hidden p-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden" style="max-width:600px">
+                    <div class="chat-header px-6 py-4 flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771z"/></svg>
+                        </div>
+                        <div>
+                            <p class="text-white font-bold">ChatBot WhatsApp</p>
+                            <p class="text-green-200 text-sm">Atendimento automático ativo</p>
+                        </div>
+                    </div>
+                    <div id="whatsapp-tabs-full" class="flex overflow-x-auto border-b border-gray-200 bg-gray-50">
+                        <!-- Rendered dynamically -->
+                    </div>
+                    <div id="whatsapp-messages-full" class="chat-container" style="max-height:500px">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ═══ SECTION: CLIENTS ═══ -->
+            <div id="section-clients" class="dashboard-section hidden p-8">
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
+                    <h2 class="text-2xl font-bold mb-6" style="color:var(--color-primary)">Clientes Recorrentes</h2>
+                    <div class="overflow-x-auto">
+                        <table class="client-table">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Visitas</th>
+                                    <th>Última Visita</th>
+                                    <th>Gasto Médio</th>
+                                    <th>Prato Favorito</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clients-tbody">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- ═══ TABLE DETAIL MODAL ═══ -->
+<div id="table-detail-modal" class="modal-overlay hidden">
+    <div class="modal-content" style="max-width:480px">
+        <button onclick="document.getElementById('table-detail-modal').classList.add('hidden');document.getElementById('table-detail-modal').classList.remove('visible');" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div id="table-detail-content">
+            <!-- Rendered dynamically -->
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════
+     SCRIPTS
+     ═══════════════════════════════════════════════════════════════════ -->
+<script src="js/data.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+// Mobile menu toggle
+document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('hidden');
+});
+
+// Sidebar toggle on mobile
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+    document.querySelector('.sidebar')?.classList.toggle('sidebar-open');
+});
+</script>
+
+</body>
+</html>
