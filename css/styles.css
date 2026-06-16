@@ -1087,3 +1087,206 @@ textarea,
 .visible {
   display: block !important;
 }
+
+
+/* ============================================================
+   21. PREMIUM POLISH — SAFE OVERRIDES FROM THE REFERENCE STYLE
+   ============================================================ */
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(245, 158, 11, 0.07), transparent 35%),
+    linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+}
+
+.hero-gradient {
+  position: relative;
+  background:
+    radial-gradient(ellipse 78% 58% at 50% 42%, rgba(245, 158, 11, 0.10) 0%, rgba(245, 158, 11, 0.03) 42%, transparent 72%),
+    linear-gradient(180deg, #ffffff 0%, #f9fafb 100%);
+  overflow: hidden;
+}
+
+.hero-gradient::before {
+  content: '';
+  position: absolute;
+  top: -140px;
+  right: -120px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.09), transparent 72%);
+  pointer-events: none;
+}
+
+.hero-gradient::after {
+  content: '';
+  position: absolute;
+  inset: auto -10% -12% -10%;
+  height: 220px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.7) 100%);
+  pointer-events: none;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), transparent 45%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 44px rgba(15, 23, 42, 0.10);
+}
+
+.theme-selector {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+.theme-btn {
+  color: #64748b;
+  border: 1px solid transparent;
+}
+
+.theme-btn:hover {
+  color: var(--color-primary);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.theme-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.22);
+}
+
+.modal-overlay {
+  background: rgba(15, 23, 42, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.modal-content {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 250, 251, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.dashboard-container {
+  background:
+    radial-gradient(circle at top right, rgba(245, 158, 11, 0.05), transparent 30%),
+    linear-gradient(180deg, #f8fafc 0%, #f3f4f6 100%);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+  box-shadow: 16px 0 40px rgba(15, 23, 42, 0.12);
+}
+
+.sidebar-link {
+  border-left-color: transparent;
+}
+
+.sidebar-link.active {
+  background: rgba(255, 255, 255, 0.08);
+  border-left-color: var(--color-secondary);
+  box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.12);
+}
+
+.main-content {
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.82), transparent 26%),
+    linear-gradient(180deg, #f8fafc 0%, #f3f4f6 100%);
+}
+
+.dashboard-section {
+  animation: fade-in-up 0.45s ease both;
+}
+
+.stat-card {
+  border: 1px solid rgba(15, 23, 42, 0.05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.92));
+}
+
+.stat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  border-radius: inherit 0 0 inherit;
+  opacity: 0.9;
+}
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card-reservas::after { background: var(--color-secondary); }
+.stat-card-pessoas::after { background: var(--color-primary); }
+.stat-card-ocupacao::after { background: var(--color-success); }
+.stat-card-receita::after { background: var(--color-alert); }
+
+.mesa-card,
+.reservation-card,
+.whatsapp-card,
+.client-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.mesa-card:hover,
+.reservation-card:hover,
+.whatsapp-card:hover,
+.client-card:hover {
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
+}
+
+.landing-stat {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
