@@ -1,836 +1,554 @@
-import { useEffect, useMemo, useState } from 'react';
-import {
-  dashboardData,
-  features,
-  pricingPlans,
-  testimonials,
-  themes,
-  tickerItems,
-} from './data';
+import { useEffect } from 'react';
 
-const formatCurrency = new Intl.NumberFormat('pt-PT', {
-  style: 'currency',
-  currency: 'EUR',
-  maximumFractionDigits: 0,
-});
+const tickerItems = [
+  'Produto Sazonal',
+  'Pequenos Produtores',
+  'Cozinha de Autor',
+  'Porto, Portugal',
+  "41°08'N 8°36'W",
+  'Sem Compromissos',
+];
+
+const menuColumns = [
+  {
+    groups: [
+      {
+        title: 'Entrada',
+        items: [
+          {
+            name: 'Ameijoa, algas e lima',
+            description: 'Ameijoa do Douro, caldo de algas da costa minhota, espuma de lima e sal de Aveiro',
+            price: '18',
+          },
+          {
+            name: 'Sardinha fumada, tomate de julho',
+            description: 'Sardinha atlântica fumada em bordo, tomate da estufa, folha de azedo e flor de sal',
+            price: '16',
+          },
+          {
+            name: 'Pão do dia e manteiga de miso',
+            description: 'Pão de massa-mãe de farinha de milho, manteiga de ervas fermentada',
+            price: '6',
+          },
+        ],
+      },
+      {
+        title: 'Peixe',
+        items: [
+          {
+            name: 'Linguado do Atlântico',
+            description: 'Linguado de linha, beurre blanc de vinho verde, alcaparras, amêndoa torrada',
+            price: '34',
+          },
+          {
+            name: 'Polvo, batata-doce assada',
+            description: 'Polvo de Peniche confitado, batata-doce do Minho em duas texturas, vinagrete de azeite DOP',
+            price: '28',
+          },
+          {
+            name: 'Sapateira, morango de Matosinhos',
+            description: 'Sapateira desfiada, crème fraîche, morango de estufa, óleo de endro',
+            price: '32',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    groups: [
+      {
+        title: 'Carne',
+        items: [
+          {
+            name: 'Vitela de leite, ervilhas de julho',
+            description: 'Vitela minhota, jus de tutano, ervilhas de vagem, broto de ervilheira, limão confit',
+            price: '38',
+          },
+          {
+            name: 'Presa de porco preto, cebola braseada',
+            description: 'Presa alentejana, cebola caramelizada lentamente, mostarda de sidra, redução de bagaço',
+            price: '36',
+          },
+        ],
+      },
+      {
+        title: 'Vegetariano',
+        items: [
+          {
+            name: 'Beterraba, queijo de Azeitão',
+            description: 'Beterraba assada em sal, creme de queijo de Azeitão, nozes tostadas, mel de urze',
+            price: '22',
+          },
+        ],
+      },
+      {
+        title: 'Sobremesa',
+        items: [
+          {
+            name: 'Nata, caramelo de flor de sal',
+            description: 'Creme de nata lento, caramelo de flor de sal de Aveiro, caviar de baunilha de Madagáscar',
+            price: '12',
+          },
+          {
+            name: 'Pêssego, queijo fresco, tomilho',
+            description: 'Pêssego do Douro grelhado, queijo fresco de ovelha, sorbet de tomilho, crumble de amêndoa',
+            price: '14',
+          },
+        ],
+      },
+    ],
+  },
+];
+
+const galleries = [
+  {
+    src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=85&auto=format&fit=crop',
+    alt: 'Mesa de jantar',
+    className: 'g-main',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=700&q=85&auto=format&fit=crop',
+    alt: 'Prato de chef',
+    className: 'g-s1',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=85&auto=format&fit=crop',
+    alt: 'Interior do restaurante',
+    className: 'g-s2',
+  },
+];
 
 function App() {
-  const [page, setPage] = useState('landing');
-  const [showLogin, setShowLogin] = useState(false);
-  const [loginError, setLoginError] = useState('');
-  const [themeKey, setThemeKey] = useState('tasca');
-  const [dashboardSection, setDashboardSection] = useState('overview');
-  const [mounted, setMounted] = useState(false);
-  const [email, setEmail] = useState('demo@tasca.pt');
-  const [password, setPassword] = useState('demo123');
-
-  const theme = themes[themeKey];
-
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    const nav = document.getElementById('nav');
+    const cur = document.getElementById('cur');
+    const curR = document.getElementById('curR');
 
-  useEffect(() => {
-    const root = document.documentElement;
-    Object.entries(theme.colors).forEach(([key, value]) => {
-      root.style.setProperty(`--color-${key}`, value);
-    });
-    document.body.style.fontFamily = `'${theme.font}', sans-serif`;
-    document.title = `${theme.name} — CRM para Reservas`;
-  }, [theme]);
-
-  useEffect(() => {
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') setShowLogin(false);
+    const onScroll = () => {
+      if (!nav) return;
+      nav.classList.toggle('scrolled', window.scrollY > 80);
     };
 
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+    let mx = 0;
+    let my = 0;
+    let rx = 0;
+    let ry = 0;
+    let animationFrame = 0;
 
-  const openLogin = () => {
-    setLoginError('');
-    setShowLogin(true);
-  };
+    const onMouseMove = (event) => {
+      mx = event.clientX;
+      my = event.clientY;
+      if (cur) {
+        cur.style.left = `${mx}px`;
+        cur.style.top = `${my}px`;
+      }
+    };
 
-  const closeLogin = () => {
-    setShowLogin(false);
-    setLoginError('');
-  };
+    const animateCursor = () => {
+      rx += (mx - rx) * 0.11;
+      ry += (my - ry) * 0.11;
 
-  const handleLogin = (event) => {
-    event.preventDefault();
+      if (curR) {
+        curR.style.left = `${rx}px`;
+        curR.style.top = `${ry}px`;
+      }
 
-    if (email.trim() === 'demo@tasca.pt' && password === 'demo123') {
-      setShowLogin(false);
-      setPage('dashboard');
-      setDashboardSection('overview');
-      setLoginError('');
-      return;
-    }
+      animationFrame = window.requestAnimationFrame(animateCursor);
+    };
 
-    setLoginError('Credenciais inválidas. Use demo@tasca.pt / demo123');
-  };
+    const interactiveElements = document.querySelectorAll('a, button, .menu-item');
+    const onEnter = () => {
+      if (!cur || !curR) return;
+      cur.style.width = '14px';
+      cur.style.height = '14px';
+      cur.style.background = 'var(--clay)';
+      curR.style.width = '48px';
+      curR.style.height = '48px';
+      curR.style.opacity = '.25';
+    };
+    const onLeave = () => {
+      if (!cur || !curR) return;
+      cur.style.width = '8px';
+      cur.style.height = '8px';
+      cur.style.background = 'var(--night)';
+      curR.style.width = '32px';
+      curR.style.height = '32px';
+      curR.style.opacity = '.5';
+    };
 
-  const reveal = mounted ? 'in' : '';
-
-  const renderedDashboard = useMemo(() => {
-    const commonStats = dashboardData.stats;
-
-    const statCards = [
-      {
-        label: 'Reservas Hoje',
-        value: commonStats.reservasHoje,
-        className: 'stat-card-reservas',
-        accent: 'var(--color-secondary)',
+    const revEls = document.querySelectorAll('.rev');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('in');
+        });
       },
-      {
-        label: 'Pessoas Esperadas',
-        value: commonStats.pessoasHoje,
-        className: 'stat-card-pessoas',
-        accent: 'var(--color-primary)',
-      },
-      {
-        label: 'Ocupação',
-        value: `${commonStats.ocupacao}%`,
-        className: 'stat-card-ocupacao',
-        accent: 'var(--color-success)',
-      },
-      {
-        label: 'Receita Estimada',
-        value: formatCurrency.format(commonStats.receitaEstimada),
-        className: 'stat-card-receita',
-        accent: '#8b5cf6',
-      },
-    ];
-
-    const tableStatusLabel = (status) =>
-      status === 'occupied' ? 'Ocupada' : status === 'reserved' ? 'Reservada' : 'Livre';
-
-    const tableStatusColor = (status) =>
-      status === 'occupied'
-        ? 'var(--color-alert)'
-        : status === 'reserved'
-          ? 'var(--color-secondary)'
-          : 'var(--color-success)';
-
-    const SectionShell = ({ children }) => (
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">{children}</div>
+      { threshold: 0.08 },
     );
 
-    if (dashboardSection === 'tables') {
-      return (
-        <SectionShell>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--color-primary)' }}>
-            Gestão de Mesas
-          </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-            {dashboardData.tables.map((table) => (
-              <div key={table.id} className={`mesa-card ${table.status}`}>
-                <div className="flex items-center gap-1.5 mb-1">
-                  <span className="font-bold text-lg" style={{ color: tableStatusColor(table.status) }}>
-                    Mesa {table.id}
-                  </span>
-                </div>
-                <span
-                  className="text-xs text-white px-2.5 py-1 rounded-full font-semibold"
-                  style={{ background: tableStatusColor(table.status) }}
-                >
-                  {tableStatusLabel(table.status)}
-                </span>
-                <span className="text-xs text-gray-500 mt-2">
-                  {table.status === 'free' ? `Cap: ${table.capacity} pax` : `${table.client || ''}${table.guests ? ` (${table.guests} pax)` : ''}`}
-                </span>
-                {table.time ? (
-                  <span className="text-[10px] font-bold mt-1" style={{ color: tableStatusColor(table.status) }}>
-                    {table.time}
-                  </span>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        </SectionShell>
-      );
-    }
+    revEls.forEach((el) => observer.observe(el));
+    document.querySelectorAll('.hero .rev, .hero-content .rev').forEach((el, index) => {
+      window.setTimeout(() => el.classList.add('in'), 100 + index * 100);
+    });
 
-    if (dashboardSection === 'reservations') {
-      return (
-        <SectionShell>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--color-primary)' }}>
-            Reservas de Hoje
-          </h2>
-          <div className="space-y-3">
-            {dashboardData.reservations.map((reservation) => (
-              <div
-                key={reservation.id}
-                className="bg-gray-50 rounded-xl p-4 border border-gray-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
-              >
-                <div>
-                  <p className="font-bold text-gray-800">{reservation.client}</p>
-                  <p className="text-sm text-gray-500">{reservation.notes}</p>
-                </div>
-                <div className="flex items-center gap-4 text-sm">
-                  <span className="font-semibold" style={{ color: 'var(--color-primary)' }}>
-                    {reservation.time}
-                  </span>
-                  <span className="text-gray-500">Mesa {reservation.mesa}</span>
-                  <span
-                    className="px-2.5 py-1 rounded-full text-xs font-semibold text-white"
-                    style={{
-                      background:
-                        reservation.status === 'confirmed'
-                          ? 'var(--color-secondary)'
-                          : reservation.status === 'seated'
-                            ? 'var(--color-success)'
-                            : 'var(--color-alert)',
-                    }}
-                  >
-                    {reservation.status}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </SectionShell>
-      );
-    }
+    window.addEventListener('mousemove', onMouseMove);
+    window.addEventListener('scroll', onScroll);
+    interactiveElements.forEach((element) => {
+      element.addEventListener('mouseenter', onEnter);
+      element.addEventListener('mouseleave', onLeave);
+    });
 
-    if (dashboardSection === 'whatsapp') {
-      return (
-        <SectionShell>
-          <div className="chat-header px-6 py-4 flex items-center gap-3 rounded-t-2xl -m-6 mb-6">
-            <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-              <span className="text-white">💬</span>
-            </div>
-            <div>
-              <p className="text-white font-bold">ChatBot WhatsApp</p>
-              <p className="text-green-200 text-sm">Atendimento automático ativo</p>
+    onScroll();
+    animationFrame = window.requestAnimationFrame(animateCursor);
+
+    return () => {
+      window.removeEventListener('mousemove', onMouseMove);
+      window.removeEventListener('scroll', onScroll);
+      interactiveElements.forEach((element) => {
+        element.removeEventListener('mouseenter', onEnter);
+        element.removeEventListener('mouseleave', onLeave);
+      });
+      observer.disconnect();
+      window.cancelAnimationFrame(animationFrame);
+    };
+  }, []);
+
+  return (
+    <>
+      <div className="cur" id="cur" />
+      <div className="curR" id="curR" />
+
+      <nav id="nav">
+        <a className="nav-logo" href="#inicio">
+          Tasca Atlântica
+        </a>
+        <ul className="nav-links">
+          <li>
+            <a href="#sobre">A Casa</a>
+          </li>
+          <li>
+            <a href="#menu">Menu</a>
+          </li>
+          <li>
+            <a href="#reservas">Reservas</a>
+          </li>
+        </ul>
+        <a className="nav-cta" href="#reservas">
+          Reservar mesa
+        </a>
+      </nav>
+
+      <section className="hero" id="inicio">
+        <img
+          className="hero-img"
+          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1800&q=90&auto=format&fit=crop"
+          alt="Tasca Atlântica — cozinha de autor no Porto"
+        />
+        <div className="hero-overlay" />
+
+        <div className="hero-content">
+          <div className="hero-left">
+            <p className="hero-eyebrow rev">Porto · Cozinha de autor</p>
+            <h1 className="hero-h1 rev d1">
+              O mar.
+              <br />
+              A terra.
+              <br />
+              <em>A mesa.</em>
+            </h1>
+            <p className="hero-sub rev d2">
+              Uma cozinha que parte do Atlântico e chega ao prato — com o rigor de quem respeita o
+              produto e a liberdade de quem conhece o sabor.
+            </p>
+            <div className="hero-actions rev d3">
+              <a href="#reservas" className="btn-light">
+                Reservar &nbsp;→
+              </a>
+              <a href="#menu" className="btn-ghost-light">
+                Ver menu
+              </a>
             </div>
           </div>
-          <div className="space-y-4">
-            {dashboardData.conversations.map((conversation) => (
-              <div key={`${conversation.name}-${conversation.time}`} className="space-y-2">
-                <div className="text-xs uppercase tracking-[0.2em] text-gray-400 font-bold">
-                  {conversation.name} · {conversation.time}
-                </div>
-                <div className="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-gray-100 max-w-xl">
-                  <p className="text-sm text-gray-700">{conversation.incoming}</p>
-                </div>
-                <div className="bg-green-50 p-4 rounded-2xl rounded-tr-none shadow-sm border border-green-100 max-w-xl ml-auto">
-                  <p className="text-sm text-gray-800">{conversation.outgoing}</p>
-                </div>
-              </div>
-            ))}
+          <div className="hero-coords" aria-hidden="true">
+            41°N
           </div>
-        </SectionShell>
-      );
-    }
+        </div>
+      </section>
 
-    if (dashboardSection === 'clients') {
-      return (
-        <SectionShell>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: 'var(--color-primary)' }}>
-            Clientes
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {Array.from({ length: 2 }).flatMap((_, loopIndex) =>
+            tickerItems.map((item) => (
+              <span key={`${loopIndex}-${item}`} className="ticker-group">
+                <span className="ticker-item">{item}</span>
+                <span className="ticker-dot">✦</span>
+              </span>
+            )),
+          )}
+        </div>
+      </div>
+
+      <section className="about" id="sobre">
+        <div className="about-left">
+          <span className="sec-label rev">A casa</span>
+          <h2 className="about-h2 rev d1">
+            Cozinha honesta.
+            <br />
+            Ingredientes
+            <br />
+            <em>verdadeiros.</em>
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {dashboardData.clients.map((client) => (
-              <div key={client.name} className="client-card rounded-2xl p-5">
-                <div className="flex items-center justify-between mb-4">
-                  <div>
-                    <p className="font-bold text-gray-900">{client.name}</p>
-                    <p className="text-sm text-gray-500">{client.visits} visitas</p>
+          <p className="about-body rev d2">
+            Nascemos de uma obsessão com o produto. Cada prato começa numa conversa com o pescador de
+            Matosinhos, o agricultor de Barcelos, o produtor de azeite do Douro. A cozinha decide o menu —
+            não o contrário.
+          </p>
+          <blockquote className="about-quote rev d3">
+            “O melhor tempero é saber quando não temperar.”
+          </blockquote>
+        </div>
+        <div className="about-right">
+          <img
+            className="about-img"
+            src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=900&q=85&auto=format&fit=crop"
+            alt="Chef na cozinha"
+          />
+          <div className="about-tag rev">Chef André Moreira · desde 2019</div>
+        </div>
+      </section>
+
+      <div className="philosophy">
+        <div className="phil-inner">
+          <div className="phil-label rev">Filosofia</div>
+          <p className="phil-text rev d1">
+            “Trabalhamos com o que existe — não com o que seria conveniente. O menu muda porque o
+            Atlântico muda, porque as estações mudam, porque nós mudamos.”
+          </p>
+        </div>
+      </div>
+
+      <section className="menu" id="menu">
+        <div className="menu-head">
+          <div>
+            <h2 className="menu-h2 rev">
+              Menu
+              <br />
+              <em>de Verão.</em>
+            </h2>
+          </div>
+          <div className="menu-note rev d1">
+            <div className="menu-season">Junho — Agosto 2026</div>
+            Carta à descrição do chef, sujeita à disponibilidade de produto. Carta completa disponível na
+            sala.
+          </div>
+        </div>
+
+        <div className="menu-cols">
+          {menuColumns.map((column, columnIndex) => (
+            <div className="menu-col" key={`column-${columnIndex}`}>
+              {column.groups.map((group, groupIndex) => (
+                <div key={group.title}>
+                  <div className="menu-col-title rev" style={groupIndex > 0 ? { marginTop: '36px' } : undefined}>
+                    {group.title}
                   </div>
-                  <span
-                    className="px-2.5 py-1 rounded-full text-xs font-semibold text-white"
-                    style={{ background: 'var(--color-secondary)' }}
-                  >
-                    {client.tag}
-                  </span>
+                  {group.items.map((item) => (
+                    <div className="menu-item rev" key={item.name}>
+                      <div className="menu-item-left">
+                        <div className="menu-item-name">{item.name}</div>
+                        <div className="menu-item-desc">{item.description}</div>
+                      </div>
+                      <div className="menu-item-price">{item.price}</div>
+                    </div>
+                  ))}
                 </div>
-                <div className="flex items-end justify-between">
-                  <span className="text-sm text-gray-500">Total gasto</span>
-                  <span className="text-lg font-bold" style={{ color: 'var(--color-primary)' }}>
-                    {client.total}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </SectionShell>
-      );
-    }
-
-    return (
-      <>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {statCards.map((card) => (
-            <div key={card.label} className={`stat-card ${card.className}`}>
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="stat-label">{card.label}</p>
-                  <p className="stat-value">{card.value}</p>
-                </div>
-                <div className="stat-icon" style={{ background: `${card.accent}15` }}>
-                  <div
-                    className="w-3.5 h-3.5 rounded-full"
-                    style={{ background: card.accent }}
-                  />
-                </div>
-              </div>
+              ))}
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
-          <div className="xl:col-span-2 space-y-8">
-            <SectionShell>
-              <h3 className="font-bold text-lg mb-4 flex items-center gap-2" style={{ color: 'var(--color-primary)' }}>
-                Planta de Mesas
-              </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
-                {dashboardData.tables.map((table) => (
-                  <div key={table.id} className={`mesa-card ${table.status}`}>
-                    <div className="flex items-center gap-1.5 mb-1">
-                      <span className="font-bold text-lg" style={{ color: tableStatusColor(table.status) }}>
-                        Mesa {table.id}
-                      </span>
-                    </div>
-                    <span
-                      className="text-xs text-white px-2.5 py-1 rounded-full font-semibold"
-                      style={{ background: tableStatusColor(table.status) }}
-                    >
-                      {tableStatusLabel(table.status)}
-                    </span>
-                    <span className="text-xs text-gray-500 mt-2">
-                      {table.status === 'free' ? `Cap: ${table.capacity} pax` : `${table.client || ''}${table.guests ? ` (${table.guests} pax)` : ''}`}
-                    </span>
-                    {table.vip ? (
-                      <span className="text-[10px] font-bold mt-1" style={{ color: 'var(--color-secondary)' }}>
-                        ★ VIP
-                      </span>
-                    ) : null}
-                  </div>
-                ))}
-              </div>
-            </SectionShell>
-
-            <SectionShell>
-              <h3 className="font-bold text-lg mb-4 flex items-center gap-2" style={{ color: 'var(--color-primary)' }}>
-                Ocupação Semanal
-              </h3>
-              <div className="chart-card">
-                <div className="chart-container" style={{ height: '250px' }}>
-                  <div className="h-full flex items-end justify-between gap-2">
-                    {dashboardData.occupancy.map((value, index) => (
-                      <div key={index} className="w-full rounded-t-sm relative group" style={{ height: `${value}%`, background: index === 5 ? 'var(--color-primary)' : 'var(--color-secondary)', opacity: index === 5 ? 1 : 0.75 }}>
-                        {index === 5 ? (
-                          <div className="absolute -top-7 left-1/2 -translate-x-1/2 text-white text-[10px] px-2 py-0.5 rounded opacity-100" style={{ background: 'var(--color-primary)' }}>
-                            Hoje
-                          </div>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div className="flex justify-between text-[10px] text-gray-400 mt-2 font-medium">
-                  <span>Seg</span>
-                  <span>Ter</span>
-                  <span>Qua</span>
-                  <span>Qui</span>
-                  <span>Sex</span>
-                  <span>Sáb</span>
-                  <span>Dom</span>
-                </div>
-              </div>
-            </SectionShell>
+        <div className="menu-tasting">
+          <div className="tasting-info rev">
+            <div className="tasting-title">Menu de Degustação</div>
+            <p className="tasting-desc">
+              Sete momentos escolhidos pelo chef, em função do melhor que chegou naquela manhã.
+              Harmonização de vinhos verdes e durienses disponível. Reserva antecipada recomendada.
+            </p>
           </div>
-
-          <div className="space-y-8">
-            <SectionShell>
-              <h3 className="font-bold text-lg mb-4 flex items-center gap-2" style={{ color: 'var(--color-primary)' }}>
-                Próximas Chegadas
-              </h3>
-              <div className="space-y-3">
-                {dashboardData.reservations.slice(0, 3).map((reservation, index) => (
-                  <div key={reservation.id} className="bg-gray-50 p-3 rounded-xl shadow-sm border border-gray-100 flex items-center justify-between">
-                    <div>
-                      <p className="font-bold text-sm text-gray-800">
-                        {reservation.client}
-                        {index === 0 ? <span className="text-xs ml-1" style={{ color: 'var(--color-secondary)' }}>★ VIP</span> : null}
-                      </p>
-                      <p className="text-xs text-gray-500">Mesa {reservation.mesa} • {reservation.guests} pessoas</p>
-                    </div>
-                    <span className="font-bold text-sm" style={{ color: 'var(--color-primary)' }}>
-                      {reservation.time}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </SectionShell>
-
-            <SectionShell>
-              <div className="chat-header px-4 py-3 flex items-center gap-3 rounded-2xl -m-6 mb-6">
-                <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
-                  <span className="text-white text-sm">💬</span>
-                </div>
-                <div className="flex-1">
-                  <p className="text-white font-bold text-sm">WhatsApp Bot</p>
-                  <p className="text-green-200 text-xs">● Online</p>
-                </div>
-                <span className="notification-badge" style={{ position: 'static' }}>
-                  3
-                </span>
-              </div>
-              <div className="bg-gray-50 rounded-xl overflow-hidden border border-gray-200">
-                {dashboardData.conversations.map((conversation) => (
-                  <div key={conversation.time} className="p-4 border-b border-gray-200 last:border-b-0 space-y-3">
-                    <div className="text-xs uppercase tracking-[0.18em] text-gray-400 font-bold">
-                      {conversation.name} · {conversation.time}
-                    </div>
-                    <div className="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-gray-700 max-w-[85%]">
-                      <p>{conversation.incoming}</p>
-                    </div>
-                    <div className="p-3 rounded-lg rounded-tr-none shadow-sm text-sm text-gray-800 max-w-[85%] ml-auto" style={{ background: '#dcf8c6' }}>
-                      <p>{conversation.outgoing}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </SectionShell>
+          <div className="tasting-price-block rev d1">
+            <div className="tasting-price">
+              <small className="currency">€</small>95
+            </div>
+            <div className="tasting-label">por pessoa · harmonização +45</div>
           </div>
         </div>
-      </>
-    );
-  }, [dashboardSection]);
+      </section>
 
-  return (
-    <>
-      <div id="landing-page" className={page === 'landing' ? '' : 'hidden'}>
-        <nav className="top-nav">
-          <a className="nav-logo" href="#hero">
-            Tasca Premium
-          </a>
-          <ul className="nav-links">
-            <li><a href="#about">Sistema</a></li>
-            <li><a href="#features">Funcionalidades</a></li>
-            <li><a href="#demo">Demo</a></li>
-            <li><a href="#pricing">Preços</a></li>
-          </ul>
-          <button type="button" className="nav-cta" onClick={openLogin}>
-            Solicitar demo
-          </button>
-        </nav>
+      <section className="gallery">
+        <div className="gallery-label rev">Imagens</div>
+        <div className="gallery-grid">
+          {galleries.map((image, index) => (
+            <div className={`g-img ${image.className} ${index === 0 ? 'rev' : 'rev d' + index}`} key={image.alt}>
+              <img src={image.src} alt={image.alt} />
+            </div>
+          ))}
+        </div>
+      </section>
 
-        <section className="hero" id="hero">
-          <div className="hero-left">
-            <p className={`hero-eyebrow ${reveal}`}>CRM para restaurantes</p>
-            <h1 className="hero-h1">
-              Reservas.
-              <br />
-              <em>Sem</em>
-              <br />
-              esforço.
-            </h1>
-            <p className="hero-body">
-              Um sistema construído para quem serve mesas — não para quem programa. Reservas online, chatbot WhatsApp e gestão de mesas numa só plataforma, sem comissões.
-            </p>
-            <div className="hero-row">
-              <button type="button" onClick={openLogin} className="btn-dark">
-                Ver demo →
+      <section className="reservas" id="reservas">
+        <div className="res-inner">
+          <h2 className="res-h2 rev">
+            Reservar
+            <br />
+            <em>mesa.</em>
+          </h2>
+          <p className="res-sub rev d1">
+            Aceitamos reservas com até 30 dias de antecedência. Para grupos acima de 8 pessoas,
+            contacte-nos diretamente.
+          </p>
+
+          <div className="res-form rev d2">
+            <div className="field">
+              <label htmlFor="nome">Nome</label>
+              <input id="nome" type="text" placeholder="João Silva" />
+            </div>
+            <div className="field">
+              <label htmlFor="contacto">Telefone ou Email</label>
+              <input id="contacto" type="text" placeholder="+351 912 345 678" />
+            </div>
+            <div className="field">
+              <label htmlFor="data">Data</label>
+              <input id="data" type="date" />
+            </div>
+            <div className="field">
+              <label htmlFor="hora">Hora</label>
+              <select id="hora" defaultValue="19:00">
+                <option>19:00</option>
+                <option>19:30</option>
+                <option>20:00</option>
+                <option>20:30</option>
+                <option>21:00</option>
+                <option>21:30</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="pessoas">Pessoas</label>
+              <select id="pessoas" defaultValue="2 pessoas">
+                <option>1 pessoa</option>
+                <option>2 pessoas</option>
+                <option>3 pessoas</option>
+                <option>4 pessoas</option>
+                <option>5 pessoas</option>
+                <option>6 pessoas</option>
+                <option>7 pessoas</option>
+                <option>8 pessoas</option>
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor="nota">Nota</label>
+              <input id="nota" type="text" placeholder="Alergias, ocasião especial…" />
+            </div>
+            <div className="res-submit-row">
+              <p className="res-note">
+                Receberá confirmação por mensagem. Pedimos gentilmente aviso mínimo de 24 horas em caso
+                de cancelamento.
+              </p>
+              <button className="btn-verde" type="button">
+                Confirmar reserva &nbsp;→
               </button>
-              <a href="#features" className="btn-ghost-dark">
-                Como funciona
-              </a>
             </div>
-          </div>
-          <div className="hero-right">
-            <div className="hero-shell">
-              <div className="dash">
-                <div className="dash-bar">
-                  <div className="dash-dots">
-                    <div className="d-dot d-r" />
-                    <div className="d-dot d-y" />
-                    <div className="d-dot d-g" />
-                  </div>
-                  <span className="dash-bar-title">Tasca Premium · Porto</span>
-                  <span />
-                </div>
-                <div className="dash-inner">
-                  <div className="dash-metrics">
-                    <div className="m-box"><div className="m-val">12</div><div className="m-lbl">Reservas hoje</div></div>
-                    <div className="m-box"><div className="m-val">28</div><div className="m-lbl">Pessoas</div></div>
-                    <div className="m-box"><div className="m-val">68%</div><div className="m-lbl">Ocupação</div></div>
-                  </div>
-                  <div className="dash-sub">Próximas reservas</div>
-                  <div className="r-row"><div className="r-dot rg" /><span className="r-name">João Silva</span><span className="r-detail">Mesa 3 · 4 pax</span><span className="r-time">20:00</span></div>
-                  <div className="r-row"><div className="r-dot rg" /><span className="r-name">Maria Santos</span><span className="r-detail">Mesa 1 · 2 pax</span><span className="r-time">20:30</span></div>
-                  <div className="r-row"><div className="r-dot ry" /><span className="r-name">Carlos Ferreira</span><span className="r-detail">Mesa 5 · 6 pax</span><span className="r-time">21:00</span></div>
-                  <div className="r-row"><div className="r-dot rm" /><span className="r-name">Ana Rodrigues</span><span className="r-detail">Mesa 2 · 3 pax</span><span className="r-time">21:30</span></div>
-                  <div className="wa-box">
-                    <div className="wa-ic">💬</div>
-                    <div>
-                      <div className="wa-tag">WhatsApp · agora</div>
-                      <div className="wa-txt">+351 912 ··· → "Quero reservar para 2 pessoas amanhã às 20h"</div>
-                      <div className="wa-rep">Bot → "Confirmado! Reserva #1246 para 2 pessoas às 20:00 ✓"</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <span className="hero-side-tag">Porto · 2026</span>
-          </div>
-        </section>
-
-        <div className="stats-bar">
-          <div className="stat-cell"><div className="stat-n">24/7</div><div className="stat-l">Reservas activas</div></div>
-          <div className="stat-cell"><div className="stat-n">€0</div><div className="stat-l">Comissões cobradas</div></div>
-          <div className="stat-cell"><div className="stat-n">2 min</div><div className="stat-l">Para configurar</div></div>
-          <div className="stat-cell"><div className="stat-n">100%</div><div className="stat-l">Dados seus</div></div>
-        </div>
-
-        <div className="ticker" aria-hidden="true">
-          <div className="ticker-track">
-            {tickerItems.concat(tickerItems).map((item, index) => (
-              <span key={`${item}-${index}`} className="ticker-item">
-                {item}
-                {index < tickerItems.concat(tickerItems).length - 1 ? <span className="ticker-sep">✽</span> : null}
-              </span>
-            ))}
           </div>
         </div>
+      </section>
 
-        <section className="about" id="about">
-          <div className="about-left">
-            <span className="sec-label">O sistema</span>
-            <h2 className="about-h2">
-              Feito para
-              <br />
-              restaurantes
-              <br />
-              <em>a sério.</em>
-            </h2>
-            <p className="about-body">
-              As plataformas tradicionais cobram comissão por cada cliente que é teu. A Tasca Premium é diferente: pagas uma mensalidade fixa, os clientes ficam contigo, os dados ficam contigo, o relacionamento fica contigo.
-            </p>
-            <blockquote className="about-quote">
-              "O essencial não são as reservas — é o que acontece depois delas."
-            </blockquote>
+      <div className="horarios">
+        <div className="hora-cell rev">
+          <div className="hora-label">Almoço</div>
+          <div className="hora-val">12:30 — 14:30</div>
+          <div className="hora-note">
+            Terça a Sexta
+            <br />
+            Menu executivo disponível
           </div>
-          <div className="about-right">
-            <div className="about-card">
-              <div className="about-card-top">
-                <span>Hospitalidade</span>
-                <span>Reservas 24/7</span>
-              </div>
-              <div className="about-card-visual">
-                <div className="about-card-ring" />
-                <div className="about-card-ring about-card-ring--2" />
-                <div className="about-card-chip">Mesa com vista</div>
-                <div className="about-card-chip about-card-chip--2">Check-in automático</div>
-              </div>
-            </div>
+        </div>
+        <div className="hora-cell rev d1">
+          <div className="hora-label">Jantar</div>
+          <div className="hora-val">19:00 — 22:30</div>
+          <div className="hora-note">
+            Terça a Sábado
+            <br />
+            Última reserva às 21:30
           </div>
-        </section>
+        </div>
+        <div className="hora-cell rev d2">
+          <div className="hora-label">Morada</div>
+          <div className="hora-val hora-val-address">
+            Rua Fernandes
+            <br />
+            Tomás 211, Porto
+          </div>
+          <div className="hora-note">
+            +351 22 000 1234
+            <br />
+            geral@tascatlantica.pt
+          </div>
+        </div>
+      </div>
 
-        <section className="features" id="features">
-          <div className="feat-head">
-            <h2 className="feat-h2">
-              O que
-              <br />
-              <em>inclui.</em>
-            </h2>
-            <p className="feat-intro">
-              Cada funcionalidade foi pensada para reduzir o trabalho manual e libertar a equipa para o que realmente importa: o serviço.
-            </p>
-          </div>
-          <ul className="feat-list">
-            {features.map((feature) => (
-              <li key={feature.number} className="feat-item">
-                <span className="feat-num">{feature.number}</span>
-                <span className="feat-name">{feature.name}</span>
-                <p className="feat-desc">{feature.description}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="preview" id="demo">
+      <footer>
+        <div className="foot-top">
           <div>
-            <p className="prev-eyebrow">Dashboard</p>
-            <h2 className="prev-h2">
-              Tudo o que precisas,
+            <div className="foot-brand">Tasca Atlântica</div>
+            <p className="foot-addr">
+              Rua Fernandes Tomás 211
               <br />
-              <em>num só ecrã.</em>
-            </h2>
-            <p className="prev-body">
-              Sem excesso de informação. Sem cliques desnecessários. Construído para ser usado no serviço — rápido, limpo, e sempre actualizado.
-            </p>
-            <button type="button" onClick={openLogin} className="btn-outline-light">
-              Ver demo →
-            </button>
-          </div>
-
-          <div className="dash">
-            <div className="dash-bar">
-              <div className="dash-dots">
-                <div className="d-dot d-r" />
-                <div className="d-dot d-y" />
-                <div className="d-dot d-g" />
-              </div>
-              <span className="dash-bar-title">Tasca Premium · Vista rápida</span>
-              <span />
-            </div>
-            <div className="dash-inner">
-              <div className="dash-metrics">
-                <div className="m-box"><div className="m-val">12</div><div className="m-lbl">Reservas hoje</div></div>
-                <div className="m-box"><div className="m-val">28</div><div className="m-lbl">Pessoas</div></div>
-                <div className="m-box"><div className="m-val">68%</div><div className="m-lbl">Ocupação</div></div>
-              </div>
-              <div className="dash-sub">Próximas reservas</div>
-              <div className="r-row"><div className="r-dot rg" /><span className="r-name">João Silva</span><span className="r-detail">Mesa 3 · 4 pax</span><span className="r-time">20:00</span></div>
-              <div className="r-row"><div className="r-dot rg" /><span className="r-name">Maria Santos</span><span className="r-detail">Mesa 1 · 2 pax</span><span className="r-time">20:30</span></div>
-              <div className="r-row"><div className="r-dot ry" /><span className="r-name">Carlos Ferreira</span><span className="r-detail">Mesa 5 · 6 pax</span><span className="r-time">21:00</span></div>
-              <div className="r-row"><div className="r-dot rm" /><span className="r-name">Ana Rodrigues</span><span className="r-detail">Mesa 2 · 3 pax</span><span className="r-time">21:30</span></div>
-              <div className="wa-box">
-                <div className="wa-ic">💬</div>
-                <div>
-                  <div className="wa-tag">WhatsApp · agora</div>
-                  <div className="wa-txt">+351 912 ··· → "Quero reservar para 2 pessoas amanhã às 20h"</div>
-                  <div className="wa-rep">Bot → "Confirmado! Reserva #1246 para 2 pessoas às 20:00 ✓"</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="pricing" id="pricing">
-          <div className="price-head">
-            <h2 className="price-h2">
-              Preços
+              4000-219 Porto, Portugal
               <br />
-              <em>directos.</em>
-            </h2>
-            <p className="feat-intro">Sem contratos anuais. Sem comissões. Cancelas quando quiseres.</p>
-          </div>
-          <div className="price-grid">
-            {pricingPlans.map((plan) => (
-              <div key={plan.name} className="plan">
-                {plan.badge ? <div className="plan-badge">{plan.badge}</div> : <div className="plan-spacer" />}
-                <div className="plan-name">{plan.name}</div>
-                <div className="plan-price">
-                  <sub>€</sub>
-                  {plan.price.replace('€', '')}
-                  <span> / mês</span>
-                </div>
-                <div className="plan-div" />
-                <ul className="plan-list">
-                  {plan.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-                <button type="button" onClick={openLogin} className="btn-plan">
-                  {plan.name === 'Pro' ? 'Começar gratuitamente →' : 'Começar →'}
-                </button>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="social-proof">
-          <div className="social-head">
-            <h2>O que dizem os nossos clientes</h2>
-          </div>
-          <div className="social-grid">
-            {testimonials.map((testimonial) => (
-              <article key={testimonial.name} className="quote-card">
-                <div className="quote-stars">★★★★★</div>
-                <p>"{testimonial.text}"</p>
-                <div className="quote-person">
-                  <span className={`avatar ${testimonial.accent === 'primary' ? 'avatar--primary' : testimonial.accent === 'success' ? 'avatar--success' : ''}`}>{testimonial.avatar}</span>
-                  <div>
-                    <strong>{testimonial.name}</strong>
-                    <span>{testimonial.role}</span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <footer id="contacto">
-          <div className="foot-top">
-            <div>
-              <div className="foot-brand">Tasca Premium</div>
-              <p className="foot-tag">Um sistema de reservas construído em Portugal, para restaurantes portugueses.</p>
-            </div>
-            <div>
-              <div className="foot-col-title">Sistema</div>
-              <ul className="foot-links">
-                <li><a href="#features">Funcionalidades</a></li>
-                <li><a href="#pricing">Preços</a></li>
-                <li><a href="#demo">Demo</a></li>
-              </ul>
-            </div>
-            <div>
-              <div className="foot-col-title">Contacto</div>
-              <ul className="foot-links">
-                <li><a href="mailto:hello@tascapremium.pt">hello@tascapremium.pt</a></li>
-                <li><a href="#">Instagram</a></li>
-                <li><a href="#">LinkedIn</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="foot-bot">
-            <span className="foot-copy">© 2026 Tasca Premium. Porto, Portugal.</span>
-            <div className="foot-legal">
-              <a href="#">Privacidade</a>
-              <a href="#">Termos</a>
-            </div>
-          </div>
-        </footer>
-      </div>
-
-      <div id="dashboard-page" className={page === 'dashboard' ? '' : 'hidden'}>
-        <div className="dashboard-container">
-          <aside className="sidebar">
-            <div className="sidebar-header">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-xl" style={{ background: 'var(--color-secondary)' }}>
-                  <span>{theme.logo}</span>
-                </div>
-                <div>
-                  <p className="font-bold text-white text-sm">{theme.name}</p>
-                  <p className="text-xs text-gray-400">{theme.subtitle}</p>
-                </div>
-              </div>
-            </div>
-
-            <nav className="sidebar-nav">
-              {[
-                ['overview', 'Dashboard'],
-                ['tables', 'Mesas'],
-                ['reservations', 'Reservas'],
-                ['whatsapp', 'WhatsApp'],
-                ['clients', 'Clientes'],
-              ].map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  className={`sidebar-link ${dashboardSection === key ? 'active' : ''}`}
-                  onClick={() => setDashboardSection(key)}
-                >
-                  <span className="link-icon">•</span>
-                  <span>{label}</span>
-                </button>
-              ))}
-            </nav>
-
-            <div className="sidebar-footer">
-              <p className="text-xs text-gray-500 uppercase tracking-wider font-bold mb-3">Variante</p>
-              <div className="space-y-1">
-                {Object.entries(themes).map(([key, variant]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={`theme-btn w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-2 ${themeKey === key ? 'active' : ''}`}
-                    onClick={() => setThemeKey(key)}
-                  >
-                    <span className="w-3 h-3 rounded-full" style={{ background: variant.colors.secondary }} />
-                    {variant.name}
-                  </button>
-                ))}
-              </div>
-
-              <button type="button" data-action="logout" className="sidebar-link mt-4 w-full" onClick={() => { setPage('landing'); setDashboardSection('overview'); }}>
-                <span className="link-icon">↩</span>
-                <span>Sair da Demo</span>
-              </button>
-            </div>
-          </aside>
-
-          <main className="main-content">
-            <header className="bg-white border-b border-gray-200 px-8 py-4 flex justify-between items-center sticky top-0 z-30">
-              <div>
-                <h1 className="text-xl font-bold" style={{ color: 'var(--color-primary)' }}>Painel de Controlo</h1>
-                <p className="text-sm text-gray-500">Sábado, 13 de Janeiro • Período: Jantar</p>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="text-lg font-bold" style={{ color: 'var(--color-primary)' }}>20:30</span>
-                <div className="w-px h-8 bg-gray-200" />
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style={{ background: 'var(--color-secondary)' }}>
-                    D
-                  </div>
-                  <span className="text-sm font-medium text-gray-700 hidden sm:block">Demo</span>
-                </div>
-              </div>
-            </header>
-
-            <div className="dashboard-section p-8">{renderedDashboard}</div>
-          </main>
-        </div>
-      </div>
-
-      <div className={`modal-overlay ${showLogin ? 'visible active' : 'hidden'}`} role="dialog" aria-modal="true" onClick={(event) => event.target === event.currentTarget && closeLogin()}>
-        <div id="login-modal" className="modal-content relative">
-          <button type="button" className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition" aria-label="Fechar" onClick={closeLogin}>
-            ✕
-          </button>
-
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 rounded-2xl flex items-center justify-center text-white font-bold text-2xl mx-auto mb-4" style={{ background: 'var(--color-secondary)' }}>
-              <span>{theme.logo}</span>
-            </div>
-            <h2 className="text-2xl font-bold" style={{ color: 'var(--color-primary)' }}>
-              Entrar na Demo
-            </h2>
-            <p className="text-gray-500 text-sm mt-2">{theme.name}</p>
-          </div>
-
-          <form className="space-y-5" onSubmit={handleLogin}>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5" htmlFor="login-email">
-                Email
-              </label>
-              <input
-                id="login-email"
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="demo@tasca.pt"
-                className="login-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5" htmlFor="login-password">
-                Password
-              </label>
-              <input
-                id="login-password"
-                type="password"
-                value={password}
-                onChange={(event) => setPassword(event.target.value)}
-                placeholder="••••••"
-                className="login-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none transition text-sm"
-              />
-            </div>
-
-            {loginError ? (
-              <div className="text-sm text-red-500 bg-red-50 rounded-lg p-3 text-center font-medium">
-                {loginError}
-              </div>
-            ) : null}
-
-            <button type="submit" className="w-full text-white py-3.5 rounded-xl font-bold text-lg transition hover:opacity-90 flex items-center justify-center gap-2" style={{ background: 'var(--color-secondary)' }}>
-              Entrar →
-            </button>
-
-            <p className="text-center text-xs text-gray-400 mt-4">
-              Use <strong>demo@tasca.pt</strong> / <strong>demo123</strong>
+              <br />
+              +351 22 000 1234
+              <br />
+              geral@tascatlantica.pt
             </p>
-          </form>
+          </div>
+          <div>
+            <div className="foot-col-title">Menu</div>
+            <ul className="foot-links">
+              <li>
+                <a href="#sobre">A Casa</a>
+              </li>
+              <li>
+                <a href="#menu">Menu de Verão</a>
+              </li>
+              <li>
+                <a href="#menu">Degustação</a>
+              </li>
+              <li>
+                <a href="#reservas">Reservas</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <div className="foot-col-title">Encontre-nos</div>
+            <ul className="foot-links">
+              <li>
+                <a href="#">Instagram</a>
+              </li>
+              <li>
+                <a href="#">Facebook</a>
+              </li>
+              <li>
+                <a href="#">Privacidade</a>
+              </li>
+              <li>
+                <a href="#">Termos</a>
+              </li>
+            </ul>
+          </div>
         </div>
-      </div>
+        <div className="foot-bot">
+          <span className="foot-copy">© 2026 Tasca Atlântica. Porto, Portugal. Todos os direitos reservados.</span>
+          <span className="foot-coords">41°08'N · 8°36'W</span>
+        </div>
+      </footer>
     </>
   );
 }
