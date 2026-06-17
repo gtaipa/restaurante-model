@@ -1,199 +1,154 @@
-export const themes = {
-  tasca: {
-    name: 'Tasca Premium',
-    subtitle: 'Cozinha Portuguesa de Autor',
-    logo: 'T',
-    colors: {
-      primary: '#1f2937',
-      secondary: '#f59e0b',
-      success: '#10b981',
-      alert: '#ef4444',
-      accent: '#d97706',
-      bgDark: '#111827',
-      bgLight: '#f9fafb',
-      surface: '#f3f4f6',
-    },
-    font: 'Poppins',
-    location: 'Porto, Portugal',
-    horario: '12h-15h / 19h-23h',
-    telefone: '+351 222 001 234',
-  },
-  chateau: {
-    name: 'Le Château',
-    subtitle: 'Fine Dining Experience',
-    logo: 'C',
-    colors: {
-      primary: '#1a1a2e',
-      secondary: '#c9a227',
-      success: '#059669',
-      alert: '#dc2626',
-      accent: '#b8860b',
-      bgDark: '#0f0f23',
-      bgLight: '#faf9f6',
-      surface: '#f5f3ee',
-    },
-    font: 'Playfair Display',
-    location: 'Foz do Douro, Porto',
-    horario: '19h30-23h30',
-    telefone: '+351 222 005 678',
-  },
-  pizzaria: {
-    name: 'Pizzaria Rápida',
-    subtitle: 'Pizza Artesanal & Takeaway',
-    logo: 'P',
-    colors: {
-      primary: '#7f1d1d',
-      secondary: '#f97316',
-      success: '#22c55e',
-      alert: '#ef4444',
-      accent: '#ea580c',
-      bgDark: '#450a0a',
-      bgLight: '#fff7ed',
-      surface: '#fef3c7',
-    },
-    font: 'Nunito',
-    location: 'Cedofeita, Porto',
-    horario: '11h-23h',
-    telefone: '+351 222 009 876',
-  },
-};
-
-export const tickerItems = [
-  'Reservas Online',
-  'Chatbot WhatsApp',
-  'Gestão de Mesas',
-  'Dashboard em Tempo Real',
-  'Sem Comissões',
-  'Dados 100% Seus',
-];
-
 export const features = [
   {
-    number: '01',
-    name: 'Reservas 24 horas',
-    description:
-      'Os clientes reservam directamente — pelo site, pelo WhatsApp, a qualquer hora. Sem telefonemas perdidos, sem intermediários, sem comissões.',
+    icon: '💬',
+    title: 'Chatbot WhatsApp',
+    desc: 'Responde, confirma e marca automaticamente — 24 horas, 7 dias. Você só intervém quando quer.',
   },
   {
-    number: '02',
-    name: 'Chatbot WhatsApp',
-    description:
-      'O bot responde, confirma e cria reservas automaticamente. Tu só apareces quando quiseres — para as conversas que valem a pena.',
+    icon: '📅',
+    title: 'Página de Marcações',
+    desc: 'Link próprio para partilhar no Instagram, Google ou WhatsApp. Os clientes marcam sozinhos.',
   },
   {
-    number: '03',
-    name: 'Gestão de mesas',
-    description:
-      'Mapa visual de todas as mesas em tempo real. Disponível, reservada, ocupada — sem confusões, sem papel, sem erros.',
+    icon: '📊',
+    title: 'Dashboard Simples',
+    desc: 'Marcações do dia, histórico de clientes, conversas — tudo num ecrã, sem complicações.',
   },
   {
-    number: '04',
-    name: 'Dashboard limpo',
-    description:
-      'Reservas do dia, histórico de clientes, ocupação e estatísticas — tudo num ecrã que não distrai durante o serviço.',
+    icon: '🔔',
+    title: 'Lembretes Automáticos',
+    desc: 'WhatsApp 24h antes da marcação. Menos faltas, menos tempo perdido, mais receita.',
   },
   {
-    number: '05',
-    name: 'CRM de clientes',
-    description:
-      'Sabe quem vem, com que frequência, quantas pessoas traz. O CRM que te ajuda a tratar cada visita como a primeira e a última.',
+    icon: '📆',
+    title: 'Google Calendar',
+    desc: 'Sincroniza com o calendário que já usa. Sem duplicar trabalho, sem esquecer nada.',
+  },
+  {
+    icon: '🚫',
+    title: 'Zero Comissões',
+    desc: 'Preço fixo mensal. Sem percentagens por marcação, sem surpresas na factura.',
   },
 ];
 
-export const pricingPlans = [
+export const steps = [
+  {
+    num: '01',
+    title: 'Configuramos tudo',
+    desc: 'Adaptamos o chatbot e o dashboard ao seu negócio em 48 horas. Sem complicações técnicas do seu lado.',
+  },
+  {
+    num: '02',
+    title: 'Os clientes marcam sozinhos',
+    desc: 'Pelo WhatsApp ou pela página de marcações. O bot trata de tudo — confirma, verifica horários, regista.',
+  },
+  {
+    num: '03',
+    title: 'Você gere num ecrã',
+    desc: 'Vê as marcações do dia, o histórico e as mensagens. Tudo organizado, sem papel, sem stress.',
+  },
+];
+
+export const plans = [
   {
     name: 'Starter',
-    price: '€50',
+    price: '50',
+    period: '/mês',
+    desc: 'Para quem quer começar a automatizar.',
     features: [
-      'Dashboard de reservas completo',
-      'Gestão visual de mesas',
-      'Até 200 reservas por mês',
+      'Chatbot WhatsApp',
+      'Dashboard de marcações',
+      'Até 150 marcações/mês',
       'Histórico de clientes',
       'Suporte por email',
     ],
+    cta: 'Começar',
+    highlighted: false,
   },
   {
     name: 'Pro',
-    badge: 'Recomendado',
-    price: '€100',
+    price: '100',
+    period: '/mês',
+    badge: 'Popular',
+    desc: 'Para negócios que querem o pacote completo.',
     features: [
       'Tudo do Starter',
-      'Chatbot WhatsApp activo',
-      'Reservas ilimitadas',
-      'Confirmações automáticas',
-      'Relatórios mensais',
+      'Marcações ilimitadas',
+      'Página de marcações própria',
+      'Lembretes automáticos',
+      'Google Calendar sync',
       'Suporte prioritário',
     ],
+    cta: 'Escolher Pro',
+    highlighted: true,
   },
 ];
 
 export const testimonials = [
   {
-    name: 'Manuel Ferreira',
-    role: 'Dono — Tasca do Manuel, Porto',
-    text: 'Desde que implementámos o sistema, as nossas reservas por WhatsApp triplicaram. Os clientes adoram a facilidade.',
-    avatar: 'M',
-    accent: 'gold',
-  },
-  {
-    name: 'Carla Sousa',
-    role: 'Gerente — Bistrô Ribeira, Porto',
-    text: 'A gestão de mesas em tempo real é incrível. Já não perdemos reservas por falta de organização.',
-    avatar: 'C',
-    accent: 'primary',
-  },
-  {
-    name: 'Ricardo Lopes',
-    role: 'Chef — Pizzaria da Baixa, Porto',
-    text: 'O melhor investimento que fizemos. Em 2 meses recuperámos o investimento só com as reservas extra.',
+    name: 'Ricardo Mendes',
+    role: 'Barbearia Central — Porto',
+    text: 'Antes respondia a 40 mensagens por dia só para marcar cortes. Agora o bot faz isso sozinho e eu foco no que importa.',
     avatar: 'R',
-    accent: 'success',
+  },
+  {
+    name: 'Ana Ferreira',
+    role: 'Clínica Dental Smile — Gaia',
+    text: 'Os lembretes automáticos reduziram as faltas em 60%. O investimento pagou-se no primeiro mês.',
+    avatar: 'A',
+  },
+  {
+    name: 'Tiago Costa',
+    role: 'Studio Pilates Flow — Matosinhos',
+    text: 'A página de marcações é genial. Ponho o link no Instagram e os clientes marcam sozinhos.',
+    avatar: 'T',
   },
 ];
 
 export const dashboardData = {
   stats: {
-    reservasHoje: 12,
-    pessoasHoje: 28,
-    ocupacao: 68,
-    receitaEstimada: 2840,
+    marcacoesHoje: 14,
+    clientesTotal: 186,
+    taxaPresenca: 94,
+    receitaMes: 3420,
   },
-  tables: [
-    { id: 1, status: 'occupied', capacity: 2, guests: 2, client: 'Maria Santos', time: '19:00', order: 'Francesinha + Vinho tinto' },
-    { id: 2, status: 'free', capacity: 4 },
-    { id: 3, status: 'reserved', capacity: 4, guests: 4, client: 'João Silva', time: '20:30', phone: '+351 912 345 678' },
-    { id: 4, status: 'free', capacity: 2 },
-    { id: 5, status: 'reserved', capacity: 6, guests: 4, client: 'Ana Rodrigues', time: '19:30', vip: true, visits: 12 },
-    { id: 6, status: 'occupied', capacity: 6, guests: 6, client: 'Grupo TechPorto', time: '19:15', order: 'Menu degustação' },
-    { id: 7, status: 'free', capacity: 4 },
-    { id: 8, status: 'reserved', capacity: 4, guests: 2, client: 'Carlos Mendes', time: '20:00' },
-    { id: 9, status: 'occupied', capacity: 4, guests: 3, client: 'Pedro Ferreira', time: '19:45', order: 'Bacalhau à Brás' },
-    { id: 10, status: 'free', capacity: 6 },
+  marcacoes: [
+    { id: 'M-2001', cliente: 'João Martins', servico: 'Corte + Barba', hora: '09:30', duracao: '45min', status: 'concluido', telefone: '+351 912 345 678' },
+    { id: 'M-2002', cliente: 'Ana Ribeiro', servico: 'Coloração', hora: '10:00', duracao: '90min', status: 'em-curso', telefone: '+351 923 456 789' },
+    { id: 'M-2003', cliente: 'Pedro Santos', servico: 'Corte Masculino', hora: '11:30', duracao: '30min', status: 'confirmado', telefone: '+351 934 567 890' },
+    { id: 'M-2004', cliente: 'Maria Costa', servico: 'Manicure', hora: '14:00', duracao: '45min', status: 'confirmado', telefone: '+351 945 678 901' },
+    { id: 'M-2005', cliente: 'Rui Ferreira', servico: 'Corte + Lavagem', hora: '14:30', duracao: '40min', status: 'pendente', telefone: '+351 956 789 012' },
+    { id: 'M-2006', cliente: 'Sofia Lopes', servico: 'Brushing', hora: '16:00', duracao: '30min', status: 'confirmado', telefone: '+351 967 890 123' },
+    { id: 'M-2007', cliente: 'Carlos Mendes', servico: 'Barba', hora: '17:00', duracao: '20min', status: 'confirmado', telefone: '+351 978 901 234' },
   ],
-  reservations: [
-    { id: 'R-1001', client: 'Maria Santos', time: '19:00', guests: 2, mesa: 1, status: 'seated', notes: 'Cliente habitual' },
-    { id: 'R-1002', client: 'Ana Rodrigues', time: '19:30', guests: 4, mesa: 5, status: 'confirmed', notes: 'Mesa VIP junto à janela' },
-    { id: 'R-1003', client: 'João Silva', time: '20:30', guests: 4, mesa: 3, status: 'pending', notes: 'Pedido de aniversário' },
-    { id: 'R-1004', client: 'Carlos Mendes', time: '20:00', guests: 2, mesa: 8, status: 'confirmed', notes: 'Chegam de Porto de Mós' },
+  conversas: [
+    { nome: 'WhatsApp Bot', hora: 'Agora', tipo: 'bot', mensagens: [
+      { de: 'cliente', texto: 'Olá, quero marcar um corte para amanhã' },
+      { de: 'bot', texto: 'Olá! Claro. Amanhã temos disponível às 10:00, 11:30 e 15:00. Qual prefere?' },
+      { de: 'cliente', texto: '11:30' },
+      { de: 'bot', texto: 'Perfeito! Marcação confirmada para amanhã às 11:30 — Corte Masculino. Receberá lembrete 24h antes. ✓' },
+    ]},
+    { nome: 'Maria Costa', hora: '14:23', tipo: 'cliente', mensagens: [
+      { de: 'cliente', texto: 'Consigo mudar a minha marcação de hoje para as 15h?' },
+      { de: 'bot', texto: 'Verificando disponibilidade... ✓ Às 15:00 está livre! Marcação actualizada. Até logo!' },
+    ]},
+    { nome: 'Rui Ferreira', hora: '12:05', tipo: 'cliente', mensagens: [
+      { de: 'cliente', texto: 'Quanto custa corte + lavagem?' },
+      { de: 'bot', texto: 'Corte + Lavagem: €18. Quer marcar? Diga-me o dia e hora que prefere.' },
+    ]},
   ],
-  conversations: [
-    {
-      name: 'ReservaBot',
-      time: 'Agora',
-      incoming: 'Quero reservar para 2 pessoas amanhã às 20h',
-      outgoing: 'Confirmado! Reserva #1246 para 2 pessoas às 20:00 ✓',
-    },
-    {
-      name: 'Ana Rodrigues',
-      time: '18:42',
-      incoming: 'Podem guardar um lugar à janela?',
-      outgoing: 'Claro — anotado e reservado.',
-    },
-  ],
-  clients: [
-    { name: 'Ana Rodrigues', visits: 12, total: '€1 380', tag: 'VIP' },
-    { name: 'João Silva', visits: 7, total: '€890', tag: 'Frequente' },
-    { name: 'Maria Santos', visits: 5, total: '€640', tag: 'Recente' },
-  ],
-  occupancy: [40, 55, 35, 75, 95, 100, 60],
 };
+
+export const servicosDemo = [
+  { id: 1, nome: 'Corte Masculino', duracao: 30, preco: 12 },
+  { id: 2, nome: 'Corte + Barba', duracao: 45, preco: 18 },
+  { id: 3, nome: 'Corte + Lavagem', duracao: 40, preco: 15 },
+  { id: 4, nome: 'Barba', duracao: 20, preco: 8 },
+  { id: 5, nome: 'Coloração', duracao: 90, preco: 35 },
+  { id: 6, nome: 'Brushing', duracao: 30, preco: 15 },
+];
+
+export const horariosDisponiveis = [
+  '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+  '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00',
+];
